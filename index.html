@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biodata Vela</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ff9a9e, #a18cd1);
+      background-attachment: fixed;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s forwards;
+    }
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 60px auto;
+      text-align: center;
+      padding: 0 15px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .profile-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #fff;
+      margin-top: -70px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .profile-img:hover { transform: scale(1.05); }
+
+    h2 { margin: 15px 0 5px; color: #4a148c; }
+    p { color: #444; font-size: 15px; }
+
+    /* Tombol */
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      margin: 8px 5px 8px 5px; /* sedikit jarak antar tombol */
+      border-radius: 25px;
+      font-weight: bold;
+      text-decoration: none;
+      color: #fff;
+      transition: transform 0.3s, box-shadow 0.3s;
+      font-size: 14px;
+    }
+    .btn:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+    .btn-green { background: linear-gradient(90deg, #00c853, #b2ff59); }
+    .btn-green:hover { transform: scale(1.07); }
+    .btn-ig { background: linear-gradient(45deg, #ff512f, #dd2476, #f00000); }
+    .btn-ig:hover { transform: scale(1.07); }
+
+    /* Section */
+    .section {
+      background: #fff;
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+    .section h3 { margin-top: 0; color: #e91e63; }
+
+    /* Projects list */
+    ul { padding-left: 20px; }
+
+    /* CV */
+    .cv-img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      transition: transform 0.4s, box-shadow 0.4s;
+      cursor: pointer;
+    }
+    .cv-img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .cv-note { text-align:center; margin-top:10px; font-size: 14px; color:#555; }
+
+    /* Contact */
+    .contact-btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 20px;
+      margin: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      color: #fff;
+      transition: transform 0.3s, box-shadow 0.3s;
+      font-size: 14px;
+    }
+    .contact-btn:hover { transform: scale(1.08); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+    .btn-wa { background: linear-gradient(90deg, #25d366, #128c7e); }
+    .btn-ig { background: linear-gradient(45deg, #ff512f, #dd2476, #f00000); }
+    .contact-btn img { vertical-align: middle; width: 20px; height: 20px; margin-right: 8px; }
+
+    /* Lightbox */
+    #lightbox {
+      display: none;
+      position: fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    #lightbox.show { display: flex; opacity: 1; }
+    #lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      transform: scale(0.8);
+      transition: transform 0.4s;
+    }
+    #lightbox.show img { transform: scale(1); }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .container { margin: 30px auto; padding: 0 10px; }
+      .card { padding: 20px; }
+      .profile-img { width: 90px; height: 90px; margin-top: -50px; }
+      h2 { font-size: 20px; }
+      p, .section { font-size: 14px; }
+      .btn, .contact-btn { padding: 8px 14px; font-size: 13px; margin: 5px; }
+      .contact-btn img { width: 18px; height: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container fade-in">
+    <!-- Kartu biodata -->
+    <div class="card fade-in">
+      <img src="velaaa.png" alt="Foto Vela" class="profile-img">
+      <h2>R. Vellania Yustira</h2>
+      <p><b>Age:</b> 19 years old</p>
+      <p><b>Department:</b> Informatics Engineering</p>
+      <p><b>Hobby:</b> Coding, Design & Reading</p>
+      <a href="#" class="btn btn-green">Posted by E</a>
+      <a href="https://www.instagram.com/vellaystr03._" target="_blank" class="btn btn-ig">Instagram</a>
+    </div>
+
+    <!-- About Me -->
+    <div class="section fade-in">
+      <h3>About Me</h3>
+      <p>
+        Halo, aku Vela 👋 Aku seorang mahasiswa Informatika di 
+        <b>Universitas Sains dan Teknologi Indonesia</b> yang suka ngoding, 
+        desain, dan membaca. Aku selalu tertarik untuk belajar hal baru terutama 
+        yang berhubungan dengan teknologi.
+      </p>
+    </div>
+
+    <!-- My Projects -->
+    <div class="section fade-in">
+      <h3>Beberapa project yang pernah aku buat:</h3>
+      <ul>
+        <li>Aplikasi PPDB SMA berbasis Python & Tkinter</li>
+        <li>Sistem Layanan Akademik (KHS Generator)</li>
+        <li>Website personal HTML interaktif 🎨</li>
+      </ul>
+    </div>
+
+    <!-- CV Section -->
+    <div class="section fade-in">
+      <h3>My CV</h3>
+      <img src="cv.vella.png" alt="CV Vela" class="cv-img" id="cvImage">
+      <p class="cv-note">Klik gambar untuk memperbesar</p>
+    </div>
+
+    <!-- Contact Me -->
+    <div class="section fade-in">
+      <h3>Contact Me</h3>
+      <a href="https://wa.me/6282383700028" target="_blank" class="contact-btn btn-wa">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WA Logo"> WhatsApp
+      </a>
+      <a href="https://www.instagram.com/vellaystr03._" target="_blank" class="contact-btn btn-ig">
+        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="IG Logo"> Instagram
+      </a>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox">
+    <img id="lightboxImg" src="">
+  </div>
+
+  <script>
+    const cvImage = document.getElementById('cvImage');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    cvImage.onclick = () => {
+      lightboxImg.src = cvImage.src;
+      lightbox.classList.add('show');
+    }
+
+    lightbox.onclick = () => {
+      lightbox.classList.remove('show');
+      setTimeout(() => { lightbox.style.display = 'none'; }, 400);
+    }
+
+    const observer = new MutationObserver(() => {
+      if(lightbox.classList.contains('show')){
+        lightbox.style.display = 'flex';
+      } else {
+        lightbox.style.display = 'none';
+      }
+    });
+    observer.observe(lightbox, { attributes: true, attributeFilter: ['class'] });
+  </script>
+
+</body>
+</html>
